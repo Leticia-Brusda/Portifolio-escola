@@ -1,0 +1,948 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="img/logo-studio.jpeg" type="image/x-icon">
+
+    <title>Letícia | Nails</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Cinzel&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --lilas: #DCC4E8;
+            --roxo: #5E2A84;
+            --branco: #F9F9F9;
+            --preto: #151515;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--lilas);
+            color: var(--preto);
+            font-family: 'Belleza', sans-serif;
+        }
+
+        /* MENU */
+
+        header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+            background: rgba(94, 42, 132, 0.94);
+        }
+
+        nav {
+            max-width: 1200px;
+            min-height: 65px;
+            margin: auto;
+            padding: 10px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .menu {
+            display: flex;
+            gap: 35px;
+        }
+
+        .menu a {
+            color: var(--branco);
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .menu a:hover {
+            opacity: 0.65;
+        }
+
+        /* CARROSSEL EM TELA CHEIA */
+
+        .carrossel {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            min-height: 520px;
+            overflow: hidden;
+            background: var(--preto);
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+            pointer-events: none;
+        }
+
+        .slide.ativo {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        /* Escurece a parte inferior para o texto ficar legível */
+
+        .slide::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(15, 10, 18, 0.92) 0%,
+                rgba(15, 10, 18, 0.60) 32%,
+                transparent 75%
+            );
+        }
+
+        .descricao {
+            position: absolute;
+            z-index: 2;
+            bottom: 12%;
+            left: 8%;
+            max-width: 650px;
+            color: var(--branco);
+        }
+
+        .descricao span {
+            display: block;
+            color: var(--lilas);
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .descricao h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(28px, 4vw, 48px);
+            font-weight: normal;
+            margin-bottom: 15px;
+        }
+
+        .descricao p {
+            font-size: clamp(16px, 2vw, 20px);
+            line-height: 1.7;
+            max-width: 540px;
+        }
+
+        /* CONTROLES DO CARROSSEL */
+
+        .controle {
+            position: absolute;
+            z-index: 4;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(255,255,255,0.7);
+            border-radius: 50%;
+            background: rgba(20, 15, 25, 0.35);
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .controle:hover {
+            background: var(--roxo);
+        }
+
+        .anterior {
+            left: 25px;
+        }
+
+        .proximo {
+            right: 25px;
+        }
+
+        .indicadores {
+            position: absolute;
+            z-index: 4;
+            bottom: 35px;
+            right: 8%;
+            display: flex;
+            gap: 10px;
+        }
+
+        .indicador {
+            width: 28px;
+            height: 4px;
+            border: none;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .indicador.ativo {
+            background: var(--lilas);
+        }
+
+        /* SEÇÕES */
+
+        .secao {
+            max-width: 1150px;
+            margin: auto;
+            padding: 90px 35px;
+        }
+
+        .titulo-secao {
+            font-family: 'Cinzel', serif;
+            font-size: 28px;
+            font-weight: normal;
+            margin-bottom: 35px;
+        }
+
+        .sobre {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 65px;
+        }
+
+        .sobre p {
+            font-size: 18px;
+            line-height: 1.9;
+        }
+
+        /* DESTAQUE SOBRE MIM E ATENDIMENTOS */
+
+        .destaque-sobre {
+            background-color: var(--roxo);
+            color: var(--branco);
+            border-radius: 20px;
+            padding: 48px;
+            box-shadow: 0 12px 30px rgba(40, 15, 50, 0.18);
+        }
+
+        .destaque-sobre .titulo-secao {
+            color: var(--branco);
+        }
+
+        .destaque-sobre p {
+            color: #F3EAF8;
+        }
+
+        .link-catalogo {
+            display: inline-block;
+            margin-top: 22px;
+            color: var(--branco);
+            text-decoration: none;
+            border-bottom: 1px solid var(--branco);
+            padding-bottom: 5px;
+        }
+
+        .destaque-sobre .link-catalogo {
+            color: var(--branco);
+            border-bottom-color: var(--branco);
+        }
+
+        /* SERVIÇOS */
+
+        .servicos {
+            background: var(--lilas);
+            padding-top: 30px;
+        }
+
+        .grade-servicos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .cartao {
+            overflow: hidden;
+            border-radius: 8px;
+            background: var(--branco);
+            box-shadow: 0 5px 18px rgba(40, 15, 50, 0.10);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cartao:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(40, 15, 50, 0.18);
+        }
+
+        .cartao img {
+            display: block;
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .cartao h3 {
+            padding: 20px 15px;
+            color: var(--branco);
+            background: var(--roxo);
+            font-size: 18px;
+            font-weight: normal;
+            text-align: center;
+        }
+
+        /* CURSOS DE PROGRAMAÇÃO */
+
+        .cursos {
+            max-width: 1200px;
+            padding-top: 40px;
+        }
+
+        .descricao-cursos {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-top: -15px;
+            margin-bottom: 35px;
+            max-width: 650px;
+        }
+
+        .grade-cursos {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .cartao-curso {
+            background: var(--roxo);
+            color: var(--branco);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 5px 18px rgba(40, 15, 50, 0.12);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cartao-curso:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(40, 15, 50, 0.2);
+        }
+
+        .imagem-curso {
+            height: 176px;
+            overflow: hidden;
+            background: #eee;
+        }
+
+        .imagem-curso img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .cartao-curso:hover .imagem-curso img {
+            transform: scale(1.04);
+        }
+
+        .conteudo-curso {
+            min-height: 100px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .conteudo-curso h3 {
+            font-size: 17px;
+            line-height: 1.5;
+            font-weight: normal;
+        }
+
+        /* RODAPÉ */
+
+        footer {
+            padding: 35px 20px;
+            background: var(--roxo);
+            color: var(--branco);
+            text-align: center;
+        }
+
+        footer p {
+            margin-bottom: 12px;
+        }
+
+        footer a {
+            color: var(--branco);
+            margin: 0 12px;
+            text-decoration: none;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 10px 18px;
+            }
+
+            .menu {
+                gap: 20px;
+            }
+
+            .carrossel {
+                min-height: 600px;
+            }
+
+            .slide img {
+                object-position: center;
+            }
+
+            .descricao {
+                left: 7%;
+                right: 7%;
+                bottom: 13%;
+            }
+
+            .controle {
+                width: 36px;
+                height: 36px;
+            }
+
+            .anterior {
+                left: 12px;
+            }
+
+            .proximo {
+                right: 12px;
+            }
+
+            .sobre {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .grade-servicos {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .secao {
+                padding: 65px 22px;
+            }
+
+            .cartao img {
+                height: 170px;
+            }
+
+            .grade-cursos {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px;
+            }
+
+            .imagem-curso {
+                height: 150px;
+            }
+
+            .conteudo-curso {
+                padding: 15px;
+            }
+
+            .conteudo-curso h3 {
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .destaque-sobre {
+                padding: 28px 22px;
+                border-radius: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .grade-servicos {
+                grid-template-columns: 1fr;
+            }
+
+            .cartao img {
+                height: 230px;
+            }
+
+            .descricao h1 {
+                font-size: 29px;
+            }
+
+            .indicadores {
+                right: 50%;
+                transform: translateX(50%);
+            }
+
+            .grade-cursos {
+                grid-template-columns: 1fr;
+            }
+
+            .imagem-curso {
+                height: 210px;
+            }
+        }
+
+        /* Respeita quem prefere menos animação */
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- MENU -->
+
+    <header>
+        <nav>
+            <a href="index.html" aria-label="Ir para Programação">
+                <img src="img/logo-studio.jpeg"
+                     alt="Logo do estúdio"
+                     class="logo">
+            </a>
+
+            <div class="menu">
+                <a href="index.html">Programação</a>
+                <a href="unhas.html">Nails</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CARROSSEL -->
+
+    <main>
+        <section class="carrossel"
+                 aria-label="Galeria de trabalhos de unhas">
+
+                 <article class="slide ativo">
+                <img src="img/unhas/unhas-nicole.jpeg"
+                     alt="Unhas decoradas em tons delicados">
+
+                <div class="descricao">
+                    <span>Nail Designer</span>
+                    <h1>Decorações Elaboradas</h1>
+                    <p>
+                        Decorações e acabamentos para valorizar
+                        o teu estilo e a tua personalidade.
+                    </p>
+                </div>
+            </article>
+
+            <article class="slide">
+                <img src="img/unhas/banho em acrilico.jpeg"
+                     alt="Unhas com acabamento natural">
+
+                <div class="descricao">
+                    <span>Autocuidado</span>
+                    <h1>Um momento para ti</h1>
+                    <p>
+                        Atendimento pensado para proporcionar
+                        conforto, praticidade e unhas lindas.
+                    </p>
+                </div>
+            </article>
+
+            <article class="slide">
+                <img src="img/unhas/blindagem.jpeg"
+                     alt="Blindagem">
+
+                <div class="descricao">
+                    <span>Meu trabalho</span>
+                    <h1>Blindagem</h1>
+                    <p>
+                        A blindagem em gel com acabamento delicado,
+                        brilho e cuidado em cada etapa.
+                    </p>
+                </div>
+            </article>
+
+            <article class="slide">
+                <img src="img/unhas/unhas-nicole3.jpeg"
+                     alt="Unhas decoradas em tons delicados">
+
+                <div class="descricao">
+                    <span>Nail Designer</span>
+                    <h1>Alongamentos</h1>
+                    <p>
+                        Alongamentos em Gel e em Acrílicos
+                    </p>
+                </div>
+            </article>
+
+            <button class="controle anterior"
+                    type="button"
+                    aria-label="Imagem anterior">
+                &#8249;
+            </button>
+
+            <button class="controle proximo"
+                    type="button"
+                    aria-label="Próxima imagem">
+                &#8250;
+            </button>
+
+            <div class="indicadores"
+                 aria-label="Selecionar imagem">
+                <button class="indicador ativo"
+                        aria-label="Mostrar imagem 1"></button>
+                <button class="indicador"
+                        aria-label="Mostrar imagem 2"></button>
+                <button class="indicador"
+                        aria-label="Mostrar imagem 3"></button>
+                <button class="indicador"
+                        aria-label="Mostrar imagem 4"></button>
+            </div>
+
+        </section>
+
+        <!-- SOBRE MIM E ATENDIMENTOS -->
+
+        <section class="secao">
+            <h2 class="titulo-secao">Conheça meu trabalho</h2>
+
+            <div class="destaque-sobre">
+                <div class="sobre">
+                    <div>
+                        <h3 class="titulo-secao">Sobre mim</h3>
+
+                        <p>
+                            Sou desenvolvedora de sites e aplicativos,
+                            com conhecimentos em programação e
+                            desenvolvimento web, e também atuo
+                            profissionalmente como Nail Designer.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="titulo-secao">Meus atendimentos</h3>
+
+                        <p>
+                            Realizo atendimentos em domicílio,
+                            proporcionando mais conforto, praticidade
+                            e comodidade. Assim, tu podes cuidar das
+                            unhas no conforto da tua casa e aproveitar
+                            um momento especial de autocuidado.
+                        </p>
+
+                        <a class="link-catalogo"
+                           href="pdf/catalago-unhas%20(3).pdf"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Conhecer catálogo →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVIÇOS -->
+
+        <section class="secao servicos">
+            <h2 class="titulo-secao">Meus serviços</h2>
+
+            <div class="grade-servicos">
+
+                <article class="cartao">
+                    <img src="img/unhas/blindagem.jpeg"
+                         alt="Serviço de blindagem">
+                    <h3>Blindagem</h3>
+                </article>
+
+                <article class="cartao">
+                    <img src="img/unhas/banho em acrilico.jpeg"
+                         alt="Serviço de banho de gel">
+                    <h3>Banho em Acrílico</h3>
+                </article>
+
+                <article class="cartao">
+                    <img src="img/unhas/alongamentos.jpeg"
+                         alt="Serviço de alongamento em gel">
+                    <h3>Alongamento em gel</h3>
+                </article>
+
+                <article class="cartao">
+                    <img src="img/unhas/alongamento decorado.jpeg"
+                         alt="Serviço de alongamento em acrílico">
+                    <h3>Alongamento em acrílico</h3>
+                </article>
+
+                <article class="cartao">
+                    <img src="img/unhas/R.jpe"
+                         alt="Serviço de Depilação">
+                    <h3>Depilação De Buço e Sombrancelhas</h3>
+                </article>
+
+                <article class="cartao">
+                    <img src="img/unhas/hen.webp"
+                         alt="Aplicação de Henna">
+                    <h3>Aplicação de Henna</h3>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- CERTIFICADOS -->
+
+        <section class="secao cursos">
+            <h2 class="titulo-secao">Meus Certificados</h2>
+
+            <p class="descricao-cursos">
+                Alguns dos cursos que fazem parte da minha jornada
+                de aprendizado.
+            </p>
+
+            <div class="grade-cursos">
+
+                <article class="cartao-curso">
+                    <div class="imagem-curso">
+                        <img src="img/unhas/cursos/alura.jpeg"
+                             alt="Certificado de alongamento em acrílico">
+                    </div>
+
+                    <div class="conteudo-curso">
+                        <h3>Alongamento em Acrílico Feito presencialmente no Instituto Luna.</h3>
+                    </div>
+                </article>
+
+                <article class="cartao-curso">
+                    <div class="imagem-curso">
+                        <img src="img/unhas/cursos/desiner.jpeg"
+                             alt="Certificado de decoração de unhas">
+                    </div>
+
+                    <div class="conteudo-curso">
+                        <h3>Curso especializado em Decorações elaboradas de unhas.</h3>
+                    </div>
+                </article>
+
+                <article class="cartao-curso">
+                    <div class="imagem-curso">
+                        <img src="img/unhas/cursos/principal.png"
+                             alt="Certificado de unhas">
+                    </div>
+
+                    <div class="conteudo-curso">
+                        <h3>Certificado de Unhas.</h3>
+                    </div>
+                </article>
+
+                <article class="cartao-curso">
+                    <div class="imagem-curso">
+                        <img src="img/unhas/cursos/alongamento em fibra de vidro.png"
+                             alt="Certificado de alongamento em fibra de vidro">
+                    </div>
+
+                    <div class="conteudo-curso">
+                        <h3>Alongamento em Fibra de Vidro.</h3>
+                    </div>
+                </article>
+
+                <article class="cartao-curso">
+                    <div class="imagem-curso">
+                        <img src="img/unhas/cursos/alongamento em polygel.png"
+                             alt="Certificado de alongamento em polygel">
+                    </div>
+
+                    <div class="conteudo-curso">
+                        <h3>Alongamento Polygel.</h3>
+                    </div>
+                </article>
+
+                <article class="cartao-curso">
+                    <div class="imagem-curso">
+                        <img src="img/unhas/cursos/alongamento natural.png"
+                             alt="Certificado de alongamento natural">
+                    </div>
+
+                    <div class="conteudo-curso">
+                        <h3>Alongamento naturais.</h3>
+                    </div>
+                </article>
+
+                <article class="cartao-curso">
+                    <div class="imagem-curso">
+                        <img src="img/unhas/cursos/manicure e pedicure.png"
+                             alt="Certificado de manicure e pedicure">
+                    </div>
+
+                    <div class="conteudo-curso">
+                        <h3>Manicure e Pedicure.</h3>
+                    </div>
+                </article>
+
+                <article class="cartao-curso">
+                    <div class="imagem-curso">
+                        <img src="img/unhas/cursos/manicure e pedicure masculina.png"
+                             alt="Certificado de manicure e pedicure masculina">
+                    </div>
+
+                    <div class="conteudo-curso">
+                        <h3>Manicure e Pedicure Masculina.</h3>
+                    </div>
+                </article>
+
+                <article class="cartao-curso">
+                    <div class="imagem-curso">
+                        <img src="img/unhas/spa dos pés.png"
+                             alt="Certificado de spa dos pés">
+                    </div>
+
+                    <div class="conteudo-curso">
+                        <h3>Spa dos Pés.</h3>
+                    </div>
+                </article>
+
+                <article class="cartao-curso">
+                    <div class="imagem-curso">
+                        <img src="img/unhas/cursos/formato de unhas.png"
+                             alt="Certificado de formatos de unhas">
+                    </div>
+
+                    <div class="conteudo-curso">
+                        <h3>Formatos de Unhas.</h3>
+                    </div>
+                </article>
+
+                <article class="cartao-curso">
+                    <div class="imagem-curso">
+                        <img src="img/unhas/esmaltação em gel.png"
+                             alt="Certificado de esmaltação em gel">
+                    </div>
+
+                    <div class="conteudo-curso">
+                        <h3>Esmaltação em Gel.</h3>
+                    </div>
+                </article>
+
+                <article class="cartao-curso">
+                    <div class="imagem-curso">
+                        <img src="img/unhas/cursos/nail art.png"
+                             alt="Certificado de nail art">
+                    </div>
+
+                    <div class="conteudo-curso">
+                        <h3>Curso de nail art.</h3>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+
+    <footer>
+        <p>Vamos marcar teu horário?</p>
+
+        <a href="https://wa.me/5551998582001"
+           target="_blank"
+           rel="noopener noreferrer">
+            WhatsApp
+        </a>
+
+        <p>© Letícia | Nails</p>
+    </footer>
+
+    <!-- FUNCIONAMENTO DO CARROSSEL -->
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const indicadores = document.querySelectorAll('.indicador');
+
+        const botaoAnterior = document.querySelector('.anterior');
+        const botaoProximo = document.querySelector('.proximo');
+        const carrossel = document.querySelector('.carrossel');
+
+        let indiceAtual = 0;
+        let intervalo;
+
+        function mostrarSlide(indice) {
+            slides[indiceAtual].classList.remove('ativo');
+            indicadores[indiceAtual].classList.remove('ativo');
+
+            indiceAtual = (indice + slides.length) % slides.length;
+
+            slides[indiceAtual].classList.add('ativo');
+            indicadores[indiceAtual].classList.add('ativo');
+        }
+
+        function proximoSlide() {
+            mostrarSlide(indiceAtual + 1);
+        }
+
+        function slideAnterior() {
+            mostrarSlide(indiceAtual - 1);
+        }
+
+        function iniciarCarrossel() {
+            clearInterval(intervalo);
+
+            intervalo = setInterval(() => {
+                proximoSlide();
+            }, 5000);
+        }
+
+        botaoProximo.addEventListener('click', () => {
+            proximoSlide();
+            iniciarCarrossel();
+        });
+
+        botaoAnterior.addEventListener('click', () => {
+            slideAnterior();
+            iniciarCarrossel();
+        });
+
+        indicadores.forEach((indicador, indice) => {
+            indicador.addEventListener('click', () => {
+                mostrarSlide(indice);
+                iniciarCarrossel();
+            });
+        });
+
+        // Pausa a troca automática enquanto o mouse está sobre a galeria.
+        carrossel.addEventListener('mouseenter', () => {
+            clearInterval(intervalo);
+        });
+
+        carrossel.addEventListener('mouseleave', iniciarCarrossel);
+
+        // Evita manter o carrossel avançando em uma aba oculta.
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                clearInterval(intervalo);
+            } else {
+                iniciarCarrossel();
+            }
+        });
+
+        iniciarCarrossel();
+    </script>
+
+</body>
+</html>

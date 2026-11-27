@@ -1,0 +1,6 @@
+Abra index.html no navegador. O site usa Tailwind e fontes externas; mantenha conexão com a internet.
+Abra mapa-do-site.html para a etapa 3.
+Para a etapa 5, capture a seção de projetos e a página verdade-da-filosofia.html após completar as imagens.
+Revise os textos de participação e processo para que correspondam exatamente ao que você fez. Acrescente registros reais de processo e resultado nas páginas de projetos; os comentários HTML indicam onde.
+O link Currículo foi removido porque apontava para o catálogo de unhas; insira o PDF correto se desejar. Links sociais sem destino foram removidos da página de programação.
+Confirme que Lunara e Portfólio pessoal são trabalhos elegíveis desenvolvidos durante o curso.

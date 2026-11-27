@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="img/logo-studio.jpeg" rel="shortcut icon" type="image/x-icon"/>
+<title>Lunara | Portfólio</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        fundo: "#DCC4E8",
+                        roxo: "#5E2A84",
+                        branco: "#F9F9F9",
+                        preto: "#151515"
+                    },
+                    fontFamily: {
+                        belleza: ["Belleza", "sans-serif"],
+                        cinzel: ["Cinzel", "serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<!-- Fontes -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Belleza&amp;family=Cinzel:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #DCC4E8;
+            color: #151515;
+        }
+
+        .cartao {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cartao:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(40, 15, 50, 0.18);
+        }
+
+        .imagem-cartao {
+            overflow: hidden;
+        }
+
+        .imagem-cartao img {
+            transition: transform 0.4s ease;
+        }
+
+        .cartao:hover .imagem-cartao img {
+            transform: scale(1.04);
+        }
+
+        .rede-social {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .rede-social:hover {
+            transform: translateY(-4px);
+            opacity: 0.75;
+        }
+
+        /* BLOCO SOBRE MIM E OBJETIVO */
+        .secao-destaque {
+            background-color: #5E2A84;
+            color: #F9F9F9;
+            border-radius: 20px;
+            padding: 48px;
+            box-shadow: 0 12px 30px rgba(40, 15, 50, 0.18);
+        }
+
+        .secao-destaque h2 {
+            color: #F9F9F9;
+        }
+
+        .secao-destaque p {
+            color: #F3EAF8;
+        }
+
+        @media (max-width: 640px) {
+            .secao-destaque {
+                padding: 28px 22px;
+                border-radius: 16px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        .foto-animada {
+            position: relative;
+            width: 184px;
+            height: 184px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            animation: flutuar 4s ease-in-out infinite;
+        }
+
+        /* Aro luminoso giratório */
+        .foto-animada::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                #DCC4E8,
+                #5E2A84,
+                #F9F9F9,
+                #A875D1,
+                #DCC4E8
+            );
+            animation: girar 6s linear infinite;
+        }
+
+        /* Espaço entre o aro e a foto */
+        .foto-perfil {
+            position: relative;
+            z-index: 1;
+            width: 168px;
+            height: 168px;
+            padding: 4px;
+            border-radius: 50%;
+            background: #DCC4E8;
+            box-shadow: 0 0 22px rgba(94, 42, 132, 0.35);
+        }
+
+        .foto-perfil img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        /* Movimento suave */
+        @keyframes flutuar {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        /* Rotação do aro */
+        @keyframes girar {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Respeita a preferência por menos animações */
+        @media (prefers-reduced-motion: reduce) {
+            .foto-animada,
+            .foto-animada::before {
+                animation: none;
+            }
+        }
+
+    </style>
+</head><body class="bg-fundo text-preto font-belleza"><header class="bg-roxo text-branco"><nav class="max-w-6xl mx-auto px-6 py-6 flex flex-wrap justify-between gap-4"><a href="index.html#projetos">← Voltar aos projetos</a><div class="flex gap-6"><a href="index.html">Programação</a><a href="unhas.html">Nails</a></div></nav></header><main class="max-w-6xl mx-auto px-6 md:px-10 py-12"><p class="uppercase tracking-widest text-roxo mb-3">Desenvolvimento web</p><h1 class="font-cinzel text-3xl md:text-5xl mb-4">Lunara</h1><p class="text-xl mb-8">Plataforma de acompanhamento do ciclo menstrual.</p><figure class="bg-branco rounded-xl overflow-hidden shadow-md mb-10"><img src="img/projetos/foto2.png" alt="Imagem de apresentação de Lunara" class="w-full max-h-[520px] object-contain"><figcaption class="px-5 py-3 text-sm">Imagem de apresentação do projeto</figcaption></figure><div class="grid md:grid-cols-2 gap-5"><section class="bg-roxo text-branco rounded-xl p-6 md:p-8"><h2 class="font-cinzel text-lg mb-3">Contexto</h2><p class="leading-relaxed text-lg">A necessidade de reunir informações sobre ciclos e sintomas em um único ambiente motivou a criação.</p></section><section class="bg-roxo text-branco rounded-xl p-6 md:p-8"><h2 class="font-cinzel text-lg mb-3">Objetivo</h2><p class="leading-relaxed text-lg">Facilitar o acompanhamento pessoal por meio de calendário, diário e histórico.</p></section><section class="bg-roxo text-branco rounded-xl p-6 md:p-8"><h2 class="font-cinzel text-lg mb-3">Minha participação</h2><p class="leading-relaxed text-lg">Trabalhei na organização das telas, na interface e no desenvolvimento da aplicação.</p></section><section class="bg-roxo text-branco rounded-xl p-6 md:p-8"><h2 class="font-cinzel text-lg mb-3">Processo e decisões</h2><p class="leading-relaxed text-lg">Utilizei HTML, CSS, JavaScript, Tailwind, Node.js, Express e MySQL. Planejei a separação das áreas e a personalização visual, incluindo modo escuro.</p></section><section class="bg-roxo text-branco rounded-xl p-6 md:p-8"><h2 class="font-cinzel text-lg mb-3">Resultado</h2><p class="leading-relaxed text-lg">O projeto está em desenvolvimento e apresenta uma proposta de calendário, diário e histórico de ciclos.</p></section></div><section class="mt-12"><h2 class="font-cinzel text-xl mb-4">REGISTROS DO PROJETO</h2><div class="grid sm:grid-cols-2 gap-5"><!-- Acrescente aqui capturas reais do processo e do resultado, usando figure, img e figcaption. --><figure class="bg-branco rounded-xl overflow-hidden"><img src="img/projetos/foto2.png" alt="Registro visual de Lunara" class="w-full h-64 object-contain"><figcaption class="p-4">Imagem disponível no portfólio</figcaption></figure></div></section><a class="inline-block mt-10 bg-roxo text-branco rounded-lg px-5 py-3" href="index.html#projetos">← Todos os projetos</a></main><footer class="bg-roxo text-branco text-center py-8">© Letícia Brusda Schmidt | Portfólio</footer></body></html>

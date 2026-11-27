@@ -1,0 +1,521 @@
+
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="img/logo-studio.jpeg" rel="shortcut icon" type="image/x-icon"/>
+<title>Letícia Brusda Schmidt | Programação</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        fundo: "#DCC4E8",
+                        roxo: "#5E2A84",
+                        branco: "#F9F9F9",
+                        preto: "#151515"
+                    },
+                    fontFamily: {
+                        belleza: ["Belleza", "sans-serif"],
+                        cinzel: ["Cinzel", "serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<!-- Fontes -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Belleza&amp;family=Cinzel:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #DCC4E8;
+            color: #151515;
+        }
+
+        .cartao {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cartao:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(40, 15, 50, 0.18);
+        }
+
+        .imagem-cartao {
+            overflow: hidden;
+        }
+
+        .imagem-cartao img {
+            transition: transform 0.4s ease;
+        }
+
+        .cartao:hover .imagem-cartao img {
+            transform: scale(1.04);
+        }
+
+        .rede-social {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .rede-social:hover {
+            transform: translateY(-4px);
+            opacity: 0.75;
+        }
+
+        /* BLOCO SOBRE MIM E OBJETIVO */
+        .secao-destaque {
+            background-color: #5E2A84;
+            color: #F9F9F9;
+            border-radius: 20px;
+            padding: 48px;
+            box-shadow: 0 12px 30px rgba(40, 15, 50, 0.18);
+        }
+
+        .secao-destaque h2 {
+            color: #F9F9F9;
+        }
+
+        .secao-destaque p {
+            color: #F3EAF8;
+        }
+
+        @media (max-width: 640px) {
+            .secao-destaque {
+                padding: 28px 22px;
+                border-radius: 16px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        .foto-animada {
+            position: relative;
+            width: 184px;
+            height: 184px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            animation: flutuar 4s ease-in-out infinite;
+        }
+
+        /* Aro luminoso giratório */
+        .foto-animada::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                #DCC4E8,
+                #5E2A84,
+                #F9F9F9,
+                #A875D1,
+                #DCC4E8
+            );
+            animation: girar 6s linear infinite;
+        }
+
+        /* Espaço entre o aro e a foto */
+        .foto-perfil {
+            position: relative;
+            z-index: 1;
+            width: 168px;
+            height: 168px;
+            padding: 4px;
+            border-radius: 50%;
+            background: #DCC4E8;
+            box-shadow: 0 0 22px rgba(94, 42, 132, 0.35);
+        }
+
+        .foto-perfil img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        /* Movimento suave */
+        @keyframes flutuar {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        /* Rotação do aro */
+        @keyframes girar {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Respeita a preferência por menos animações */
+        @media (prefers-reduced-motion: reduce) {
+            .foto-animada,
+            .foto-animada::before {
+                animation: none;
+            }
+        }
+
+    </style>
+
+<style>
+.program-header { position:sticky; top:0; z-index:50; background:#5E2A84; color:#F9F9F9; box-shadow:0 5px 22px #37134b26; }
+.program-nav { max-width:1200px; margin:auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.program-brand { display:flex; align-items:center; gap:12px; flex-shrink:0; }
+.program-mark { width:40px; height:40px; border:1px solid #ffffff55; border-radius:12px; display:grid; place-items:center; font-family:Georgia,serif; font-size:17px; }
+.program-brand strong { display:block; font-family:Cinzel,serif; font-size:13px; letter-spacing:.06em; font-weight:600; }
+.program-brand small { display:block; font-size:10px; letter-spacing:.18em; color:#e3c9f2; text-transform:uppercase; margin-top:3px; }
+.program-links { display:flex; align-items:center; gap:19px; font-size:14px; }
+.program-links a { position:relative; white-space:nowrap; padding:10px 0; color:#f5eafa; }
+.program-links a::after { content:''; position:absolute; bottom:4px; left:0; right:0; height:1px; background:#DCC4E8; transform:scaleX(0); transition:transform .2s; }
+.program-links a:hover::after,.program-links a:focus-visible::after { transform:scaleX(1); }
+.program-nails { display:inline-flex; align-items:center; gap:9px; border:1px solid #ffffff55; border-radius:999px; background:#DCC4E8; color:#5E2A84; padding:10px 18px; white-space:nowrap; font-size:14px; transition:background .2s; }
+.program-nails:hover { background:#F9F9F9; }
+.program-toggle { display:none; border:1px solid #ffffff55; border-radius:9px; padding:8px 10px; }
+.program-header a:focus-visible,.program-toggle:focus-visible { outline:2px solid #fff; outline-offset:4px; }
+main section[id],footer[id] { scroll-margin-top:100px; }
+@media(max-width:1000px) { .program-nav { flex-wrap:wrap; gap:12px; padding:13px 18px; } .program-toggle { display:block; margin-left:auto; } .program-links { display:none; order:3; width:100%; flex-direction:column; align-items:stretch; gap:0; border-top:1px solid #ffffff30; padding-top:8px; } .program-links.is-open { display:flex; } .program-links a { padding:10px 8px; } .program-links a::after { display:none; } .program-nails { padding:8px 12px; } }
+@media(max-width:420px) { .program-brand { gap:7px; } .program-brand strong { font-size:11px; } .program-mark { width:32px; height:32px; font-size:14px; } .program-brand small { font-size:9px; } .program-nav { gap:8px; padding:12px 10px; } .program-nails { font-size:12px; padding:8px 10px; } }
+</style>
+</head>
+<body class="bg-fundo text-preto font-belleza">
+<!-- =========================
+             MENU
+    ========================== -->
+<header class="program-header">
+<nav class="program-nav" aria-label="Navegação principal">
+<a class="program-brand" href="index.html" aria-current="page">
+<span class="program-mark" aria-hidden="true">LB</span>
+<span><strong>Letícia Brusda</strong><small>Portfólio · Programação</small></span>
+</a>
+<button class="program-toggle" type="button" aria-controls="program-links" aria-expanded="false" aria-label="Abrir menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="program-links" id="program-links"><a href="#inicio">Início</a><a href="#sobre">Sobre mim</a><a href="#habilidades">Habilidades</a><a href="#projetos">Projetos</a><a href="#cursos">Cursos</a><a href="#contato">Contato</a></div>
+<a class="program-nails" href="unhas.html">Nails <span aria-hidden="true">↗</span></a>
+</nav>
+</header>
+<script>
+(() => {
+ const toggle = document.querySelector('.program-toggle');
+ const links = document.getElementById('program-links');
+ function setOpen(open) { links.classList.toggle('is-open', open); toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); }
+ toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+ links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+ document.addEventListener('keydown', e => { if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setOpen(false); toggle.focus(); } });
+})();
+</script>
+<main>
+<!-- =========================
+             APRESENTAÇÃO
+        ========================== -->
+<section class="min-h-[470px] flex items-center justify-center py-16" id="inicio">
+<div class="flex flex-col items-center text-center">
+<!-- Foto com animação -->
+<div class="flex justify-center mb-7">
+<div class="foto-animada">
+<div class="foto-perfil">
+<img alt="Minha foto de perfil" src="img/foto.jpeg"/>
+</div>
+</div>
+</div>
+<!-- Textos abaixo da foto -->
+<h1 class="text-3xl font-bold">
+                    Letícia Brusda Schmidt
+                </h1>
+<p class="mt-2">
+                    EMEF IFSul - Câmpus Gravataí
+                </p>
+<p>
+                    Ensino Médio com Técnico em Informática - Cursando
+                </p>
+<p>
+                    19 anos
+                </p>
+<p>
+                    (51) 99858-2001
+                </p>
+
+</div>
+</section>
+<!-- =========================
+             SOBRE MIM / OBJETIVO
+        ========================== -->
+<section class="max-w-6xl mx-auto px-8 md:px-16 py-12" id="sobre">
+<div class="secao-destaque">
+<!-- Sobre mim -->
+<div class="mb-12">
+<h2 class="font-cinzel text-xl mb-6">
+                        SOBRE MIM
+                    </h2>
+<p class="text-lg md:text-xl leading-relaxed max-w-5xl">
+                        Apesar de estar no início da minha carreira, desejo aplicar
+                        minha dedicação e empenho em uma oportunidade que me
+                        proporcione experiências e conhecimentos.
+                    </p>
+</div>
+<!-- Objetivo profissional -->
+<div>
+<h2 class="font-cinzel text-xl mb-6">
+                        O OBJETIVO PROFISSIONAL
+                    </h2>
+<p class="text-lg md:text-xl leading-relaxed max-w-5xl">
+                        Buscar oportunidades de adquirir conhecimentos e experiências
+                        profissionais, conquistar independência pessoal e desenvolver
+                        minhas aptidões. Possuo facilidade para trabalhar em equipe
+                        e individualmente, sendo dedicada, organizada e profissional.
+                    </p>
+</div>
+</div>
+</section>
+<!-- =========================
+             MEUS PROJETOS
+        ========================== -->
+<section class="max-w-6xl mx-auto px-8 md:px-10 py-12" id="habilidades"><h2 class="font-cinzel text-xl mb-5">MINHAS HABILIDADES</h2><p class="text-lg mb-6">Tecnologias e ferramentas que utilizo nos meus projetos e continuo estudando.</p><div class="flex flex-wrap gap-3"><span class="bg-roxo text-branco px-5 py-2 rounded-full">HTML</span><span class="bg-roxo text-branco px-5 py-2 rounded-full">CSS</span><span class="bg-roxo text-branco px-5 py-2 rounded-full">JavaScript</span><span class="bg-roxo text-branco px-5 py-2 rounded-full">Tailwind CSS</span><span class="bg-roxo text-branco px-5 py-2 rounded-full">Node.js</span><span class="bg-roxo text-branco px-5 py-2 rounded-full">Express</span><span class="bg-roxo text-branco px-5 py-2 rounded-full">MySQL</span><span class="bg-roxo text-branco px-5 py-2 rounded-full">EJS</span><span class="bg-roxo text-branco px-5 py-2 rounded-full">Figma</span><span class="bg-roxo text-branco px-5 py-2 rounded-full">Python</span></div></section><section class="max-w-6xl mx-auto px-8 md:px-10 py-16" id="projetos">
+<h2 class="font-cinzel text-xl mb-5">
+                MEUS PROJETOS
+            </h2>
+<p class="text-lg md:text-xl leading-relaxed max-w-4xl mb-10">
+                Nesta seção, apresento alguns dos projetos que desenvolvi
+                durante minha jornada de aprendizado, colocando em prática
+                meus conhecimentos em programação, desenvolvimento web e design.
+            </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Projeto 1 -->
+<article class="cartao bg-roxo text-branco rounded-xl overflow-hidden shadow-md flex flex-col">
+<div class="imagem-cartao h-48 bg-branco">
+<img alt="Imagem do projeto Verdade da Filosofia" class="w-full h-full object-cover" loading="lazy" src="img/projetos/foto3.png"/>
+</div>
+<div class="p-5 min-h-[190px] flex flex-col flex-1"><p class="text-sm mb-2 uppercase tracking-wide">TCC • Projeto de destaque</p>
+<h3 class="text-xl mb-3">
+                            Verdade da Filosofia
+                        </h3>
+<p class="text-base leading-relaxed">
+                            Plataforma voltada à aprendizagem e à discussão
+                            filosófica, com planos de estudo e espaço para
+                            compartilhamento de ideias.
+                        </p>
+<p class="text-sm mt-4 opacity-80">
+                            HTML, CSS, JavaScript, Node.js e MySQL.
+                        </p>
+<div class="mt-auto pt-5"><a class="inline-block border border-branco rounded-lg px-4 py-2 hover:bg-branco hover:text-roxo transition" href="verdade-da-filosofia.html">Ver projeto →</a></div></div>
+</article>
+<!-- Projeto 2: Lunara -->
+<article class="cartao bg-roxo text-branco rounded-xl overflow-hidden shadow-md flex flex-col">
+<div class="imagem-cartao h-48 bg-branco">
+<img alt="Ilustração do projeto Lunara: calendário de acompanhamento menstrual" class="w-full h-full object-cover" loading="lazy" src="img/projetos/foto2.png"/>
+</div>
+<div class="p-5 min-h-[190px] flex flex-col flex-1">
+<h3 class="text-xl mb-3">Lunara</h3>
+<p class="text-base leading-relaxed">
+                            Plataforma de acompanhamento do ciclo menstrual, com
+                            calendário, diário de sintomas e histórico de ciclos,
+                            desenvolvida para facilitar a organização das informações pessoais.
+                        </p>
+<p class="text-sm mt-4 opacity-80">
+                            HTML, CSS, JavaScript, Tailwind, Node.js, Express e MySQL.
+                        </p>
+<div class="mt-auto pt-5"><a class="inline-block border border-branco rounded-lg px-4 py-2 hover:bg-branco hover:text-roxo transition" href="lunara.html">Ver projeto →</a></div></div>
+</article>
+<!-- Projeto 3 -->
+<article class="cartao bg-roxo text-branco rounded-xl overflow-hidden shadow-md flex flex-col">
+<div class="imagem-cartao h-48 bg-branco">
+<img alt="Imagem do portfólio pessoal" class="w-full h-full object-cover" loading="lazy" src="img/projetos/foto1.png"/>
+</div>
+<div class="p-5 min-h-[190px] flex flex-col flex-1">
+<h3 class="text-xl mb-3">
+                            Portfólio Pessoal
+                        </h3>
+<p class="text-base leading-relaxed">
+                            Site que reúne minha apresentação profissional,
+                            meus trabalhos como Nail Designer e minha
+                            trajetória na área de programação.
+                        </p>
+<p class="text-sm mt-4 opacity-80">
+                            HTML, CSS e JavaScript.
+                        </p>
+<div class="mt-auto pt-5"><a class="inline-block border border-branco rounded-lg px-4 py-2 hover:bg-branco hover:text-roxo transition" href="portfolio-pessoal.html">Ver projeto →</a></div></div>
+</article>
+</div>
+</section>
+<!-- =========================
+             CURSOS ALURA
+        ========================== -->
+<section class="max-w-6xl mx-auto px-8 md:px-10 py-16" id="cursos">
+<h2 class="font-cinzel text-xl mb-5">
+                CURSOS ALURA
+            </h2>
+<p class="text-lg md:text-xl leading-relaxed max-w-4xl mb-10">
+                Cursos que contribuem para meu aprendizado e para o
+                desenvolvimento das minhas habilidades em tecnologia.
+            </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Curso 1 -->
+<article class="cartao bg-roxo text-branco rounded-xl overflow-hidden shadow-md">
+<div class="imagem-cartao h-44">
+<img alt="Curso de HTML e CSS: ambiente, estrutura e estilo" class="w-full h-full object-cover" loading="lazy" src="img/programacao/curso1.png"/>
+</div>
+<div class="p-5 min-h-[100px]">
+<h3 class="text-lg md:text-xl leading-relaxed">
+                            HTML E CSS: AMBIENTE, ESTRUTURA E ESTILO
+                        </h3>
+</div>
+</article>
+<!-- Curso 2 -->
+<article class="cartao bg-roxo text-branco rounded-xl overflow-hidden shadow-md">
+<div class="imagem-cartao h-44">
+<img alt="Curso de criação de componentes no Figma" class="w-full h-full object-cover" loading="lazy" src="img/programacao/curso2.png"/>
+</div>
+<div class="p-5 min-h-[100px]">
+<h3 class="text-lg md:text-xl leading-relaxed">
+                            FIGMA: CRIAÇÃO DE COMPONENTES
+                        </h3>
+</div>
+</article>
+<!-- Curso 3 -->
+<article class="cartao bg-roxo text-branco rounded-xl overflow-hidden shadow-md">
+<div class="imagem-cartao h-44">
+<img alt="Curso de formulários, SEO e acessibilidade" class="w-full h-full object-cover" loading="lazy" src="img/programacao/curso3.png"/>
+</div>
+<div class="p-5 min-h-[100px]">
+<h3 class="text-lg md:text-xl leading-relaxed">
+                            HTML E CSS: FORMULÁRIOS, SEO E ACESSIBILIDADE
+                        </h3>
+</div>
+</article>
+<!-- Curso 4 -->
+<article class="cartao bg-roxo text-branco rounded-xl overflow-hidden shadow-md">
+<div class="imagem-cartao h-44">
+<img alt="Curso de responsividade em layouts" class="w-full h-full object-cover" loading="lazy" src="img/programacao/curso4.png"/>
+</div>
+<div class="p-5 min-h-[100px]">
+<h3 class="text-lg md:text-xl leading-relaxed">
+                            HTML E CSS: RESPONSIVIDADE EM LAYOUTS
+                        </h3>
+</div>
+</article>
+<!-- Curso 5 -->
+<article class="cartao bg-roxo text-branco rounded-xl overflow-hidden shadow-md">
+<div class="imagem-cartao h-44">
+<img alt="Curso de Tailwind CSS" class="w-full h-full object-cover" loading="lazy" src="img/programacao/curso5.png"/>
+</div>
+<div class="p-5 min-h-[100px]">
+<h3 class="text-lg md:text-xl leading-relaxed">
+                            TAILWIND CSS: ESTILIZANDO A SUA PÁGINA COM CLASSES UTILITÁRIAS
+                        </h3>
+</div>
+</article>
+<!-- Curso 6 -->
+<article class="cartao bg-roxo text-branco rounded-xl overflow-hidden shadow-md">
+<div class="imagem-cartao h-44">
+<img alt="Curso de Node.js e terminal" class="w-full h-full object-cover" loading="lazy" src="img/programacao/curso6.png"/>
+</div>
+<div class="p-5 min-h-[100px]">
+<h3 class="text-lg md:text-xl leading-relaxed">
+                            NODE.JS E TERMINAL: DOMINANDO O AMBIENTE DE DESENVOLVIMENTO FRONT END
+                        </h3>
+</div>
+</article>
+</div>
+</section>
+</main>
+<!-- =========================
+             RODAPÉ
+    ========================== -->
+ <footer class="bg-roxo text-branco py-16">
+
+        <div class="flex justify-center items-center gap-16 md:gap-28">
+
+            <!-- LinkedIn -->
+            <a
+                href="#"
+                aria-label="LinkedIn"
+                class="rede-social"
+                title="LinkedIn"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-7 h-7 md:w-8 md:h-8"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                >
+                    <path d="M6.5 8.5H3V21h3.5V8.5ZM4.75 3A2.05 2.05 0 1 0 4.75 7.1 2.05 2.05 0 0 0 4.75 3ZM21 13.84C21 10.08 19 8.3 16.3 8.3c-2.2 0-3.18 1.2-3.73 2.04V8.5H9.08V21h3.49v-6.2c0-1.63.31-3.21 2.33-3.21 1.99 0 2.02 1.87 2.02 3.31V21H21v-7.16Z"/>
+                </svg>
+            </a>
+
+            <!-- WhatsApp -->
+            <a
+                href="https://wa.me/5551998582001"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                class="rede-social"
+                title="WhatsApp"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-7 h-7 md:w-8 md:h-8"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                >
+                    <path d="M20 11.5a8.2 8.2 0 0 1-12.2 7.1L4 20l1.4-3.6A8.2 8.2 0 1 1 20 11.5Z"/>
+                    <path d="M8.4 7.9c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4-.1.6l-.6.7c.7 1.3 1.7 2.2 3 2.9l.6-.7c.2-.2.4-.2.6-.1l1.8.8c.3.1.4.3.4.5v.5c0 .3 0 .5-.4.7-.5.3-1.2.5-1.8.3-1.4-.4-3-1.3-4.2-2.5-1.2-1.2-2.1-2.8-2.5-4.2-.2-.6 0-1.3.3-1.8Z"/>
+                </svg>
+            </a>
+
+            <!-- Instagram -->
+            <a
+                href="#"
+                aria-label="Instagram"
+                class="rede-social"
+                title="Instagram"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-7 h-7 md:w-8 md:h-8"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                >
+                    <rect x="3" y="3" width="18" height="18" rx="5"/>
+                    <circle cx="12" cy="12" r="4"/>
+                    <circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>
+                </svg>
+            </a>
+
+        </div>
+
+        <p class="text-center text-sm mt-10 opacity-80">
+            © Letícia Brusda Schmidt | Portfólio
+        </p>
+
+    </footer>
+
+</body>
+</html>
